@@ -321,7 +321,7 @@ footer b{color:var(--ink)}
 
 <script src="posts.js"></script>
 <script>
-var TODAY = "2026-10-12";
+var TODAY = "2026-12-12";
 var PAGE = 30;
 
 function isUnknown(v){ return !v || (typeof v==="string" && (v.trim()==="" || /^unknown\b/i.test(v.trim()) || /^not stated$/i.test(v.trim()))); }
@@ -381,7 +381,7 @@ POSTS.forEach(function(p){
   if((p.status||"").indexOf("CLOSED")>=0) p.closed=true;
   p.deadline = parseDate(p.deadline_parsed);
   p.roles = roleCats(p); p.types = typeCats(p); p.depts = deptCats(p); p.pays = payFlags(p);
-  p.isNew = p.dateOnly && dayDiff(p.dateOnly,"2026-10-05")>=0;
+  p.isNew = p.dateOnly && dayDiff(p.dateOnly,"2026-12-05")>=0;
 });
 
 /* ---------- state ---------- */
@@ -642,7 +642,7 @@ function toggleFav(n){
 function renderStats(){
   var open=POSTS.filter(function(p){ return !p.closed; });
   document.getElementById("stOpen").textContent=open.length;
-  document.getElementById("stNew").textContent=POSTS.filter(function(p){ return p.dateOnly && dayDiff(p.dateOnly,"2026-10-05")>=0 && dayDiff(p.dateOnly,TODAY)<=0; }).length;
+  document.getElementById("stNew").textContent=POSTS.filter(function(p){ return p.dateOnly && dayDiff(p.dateOnly,"2026-12-05")>=0 && dayDiff(p.dateOnly,TODAY)<=0; }).length;
   document.getElementById("stFull").textContent=open.filter(function(p){ return p.types.indexOf("전임")>=0; }).length;
   document.getElementById("stDue").textContent=open.filter(function(p){ if(!p.deadline) return false; var d=dayDiff(p.deadline,TODAY); return d>=0 && d<=7; }).length;
 }
