@@ -275,7 +275,7 @@ footer b{color:var(--ink)}
       <span class="updatepill"><span class="dot" aria-hidden="true"></span>매일 아침 6시경에 업데이트 됩니다</span>
       <a class="contactpill" href="mailto:ttd0732@hanmail.net">앱 문의) shs목사 · ttd0732@hanmail.net</a>
     </div>
-    <p class="datanote">2026-11-21 ~ 2026-12-22 공고 <b>168건</b> 정리 (끌어올림 등으로 다시 올라온 글 <b>64건</b>은 하나로 묶음) · 원 자료 호남신학대학교 청빙게시판</p>
+    <p class="datanote">2026-11-22 ~ 2026-12-22 공고 <b>172건</b> 정리 (끌어올림 등으로 다시 올라온 글 <b>67건</b>은 하나로 묶음) · 원 자료 호남신학대학교 청빙게시판</p>
     <form class="searchbox" id="searchForm" role="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#ea580c" stroke-width="2"/><path d="M20 20l-3.8-3.8" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="q" type="search" placeholder="교회 이름, 지역, 부서 검색" aria-label="교회 이름, 지역, 부서 검색" autocomplete="off">
@@ -330,7 +330,7 @@ footer b{color:var(--ink)}
     <p><b>비영리 정보 정리 서비스입니다.</b><br>
     원 자료: 호남신학대학교 청빙게시판. 공고의 책임은 각 교회에 있으며 정확한 내용은 반드시 원문에서 확인해 주세요.<br>
     요약·분류는 자동으로 만든 것이라 틀릴 수 있습니다.<br>
-    자료 업데이트 날: 2026-12-22<br>
+    자료 업데이트 날: 2026-12-23<br>
     <b>앱 문의) shs목사 · <a href="mailto:ttd0732@hanmail.net">ttd0732@hanmail.net</a></b></p>
   </footer>
 
@@ -345,7 +345,7 @@ footer b{color:var(--ink)}
 
 <script src="posts.js"></script>
 <script>
-var TODAY = "2026-12-22";
+var TODAY = "2026-12-23";
 var PAGE = 30;
 
 function isUnknown(v){ return !v || (typeof v==="string" && (v.trim()==="" || /^unknown\b/i.test(v.trim()) || /^not stated$/i.test(v.trim()))); }
@@ -405,7 +405,7 @@ POSTS.forEach(function(p){
   if((p.status||"").indexOf("CLOSED")>=0) p.closed=true;
   p.deadline = parseDate(p.deadline_parsed);
   p.roles = roleCats(p); p.types = typeCats(p); p.depts = deptCats(p); p.pays = payFlags(p);
-  p.isNew = p.dateOnly && dayDiff(p.dateOnly,"2026-12-15")>=0;
+  p.isNew = p.dateOnly && dayDiff(p.dateOnly,"2026-12-16")>=0;
 });
 
 /* ---------- state ---------- */
@@ -666,7 +666,7 @@ function toggleFav(n){
 function renderStats(){
   var open=POSTS.filter(function(p){ return !p.closed; });
   document.getElementById("stOpen").textContent=open.length;
-  document.getElementById("stNew").textContent=POSTS.filter(function(p){ return p.dateOnly && dayDiff(p.dateOnly,"2026-12-15")>=0 && dayDiff(p.dateOnly,TODAY)<=0; }).length;
+  document.getElementById("stNew").textContent=POSTS.filter(function(p){ return p.dateOnly && dayDiff(p.dateOnly,"2026-12-16")>=0 && dayDiff(p.dateOnly,TODAY)<=0; }).length;
   document.getElementById("stFull").textContent=open.filter(function(p){ return p.types.indexOf("전임")>=0; }).length;
   document.getElementById("stDue").textContent=open.filter(function(p){ if(!p.deadline) return false; var d=dayDiff(p.deadline,TODAY); return d>=0 && d<=7; }).length;
 }
